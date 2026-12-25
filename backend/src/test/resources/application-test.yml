@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: "${TEST_DB_URL:jdbc:mysql://127.0.0.1:3307/labdesk_test?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}"
+    username: "${TEST_DB_USERNAME:labdesk_app}"
+    password: "${TEST_DB_PASSWORD:LabDeskDev#2026}"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+  jackson:
+    time-zone: Asia/Shanghai
+
+app:
+  jwt:
+    secret: "LabDesk-Test-Suite-JWT-Secret-Must-Be-Long-Enough-For-HS256"
+    ttl-minutes: 120
+  demo-data: false
+  timezone: Asia/Shanghai
+
+logging:
+  level:
+    root: WARN
+    com.labdesk: WARN
